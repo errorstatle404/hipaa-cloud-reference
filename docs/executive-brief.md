@@ -52,4 +52,6 @@ Before any real patient data enters this design:
 
 Health records stay sensitive for decades. Data captured today could be decrypted years from now, once quantum computers are capable enough; this is known as "harvest now, decrypt later." The companion [PQC TLS lab and crypto inventory](https://github.com/errorstatle404/pqc-tls-lab) measures whether encrypted connections are quantum-safe, and is the planned way to track this risk. It has not yet been run against this build.
 
+This is no longer only a future concern. A June 2026 executive order (EO 14412) requires US federal high-value systems to use post-quantum key exchange by the end of 2030, and NIST's final transition report (October 2026) deprecates today's public-key algorithms after 2030. Healthcare organizations that hold federal data, or sell to agencies, will see these dates in contracts. Most AWS service endpoints this build uses (S3, KMS, STS) already offer hybrid post-quantum encryption. Whether a given connection actually uses it depends on the client software as well, so it has to be measured, not assumed.
+
 *Details: [results](results.md), [threat model and risk register](threat-model.md), [control matrix](control-matrix.md).*

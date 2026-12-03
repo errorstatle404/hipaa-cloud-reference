@@ -35,5 +35,5 @@ Likelihood and impact on a 1–5 scale; score = L × I. Residual risk is after t
 | R3 | Audit trail destroyed by an insider with admin rights | 2 | 4 | 8 | T2, E3 | 6 (Med) | Mitigate in production: log-archive account + Object Lock (ADR-001, ADR-010) |
 | R4 | Exfiltration from compromised workload | 2 | 5 | 10 | I2, E1, no internet route | 3 (Low) | Accept |
 | R5 | Key deletion makes data unrecoverable | 1 | 5 | 5 | D1 | 2 (Low) | Accept |
-| R6 | Classical TLS captured now, decrypted later by a quantum computer | 2 | 4 | 8 | TLS 1.2+ floor; PQC inventory (project 3b) | 6 (Med) | Track: migrate as AWS endpoints adopt hybrid ML-KEM; re-scan quarterly |
+| R6 | Classical TLS captured now, decrypted later by a quantum computer | 2 | 4 | 8 | TLS 1.2+ floor; PQC inventory (project 3b) | 6 (Med) | Track: S3, KMS and STS endpoints offer hybrid ML-KEM (AWS, Nov 2026); measure what the Lambda runtime actually negotiates; re-scan quarterly. Prefer hybrid over pure PQ: new theoretical results on module lattices (Nov 2026) make algorithm diversity, not only quantum hardware, a reason for hybrids and crypto-agility. Federal driver: EO 14412, PQ key establishment by 2030-12-31 |
 | R7 | Cost overrun on Free plan credits | 3 | 2 | 6 | No NAT/EC2/RDS, detectors off by default, same-day teardown, budget alert | 2 (Low) | Accept |

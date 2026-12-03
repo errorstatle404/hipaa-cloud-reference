@@ -81,7 +81,7 @@ Deployed and tested on Oct 30, 2026. Full detail is in **[docs/results.md](docs/
 - Move to an AWS Organization: log-archive and security-tooling accounts, SCPs that deny disabling CloudTrail or Config, IAM Identity Center for people.
 - Object Lock on the log bucket and cross-region replication.
 - A de-identified research enclave: Safe Harbor de-identification pipeline, researcher access through Athena with Lake Formation, and privacy-preserving ML (links to the quantum + ML project).
-- Re-run the PQC crypto inventory against this build each quarter and track hybrid post-quantum coverage of its endpoints.
+- Re-run the PQC crypto inventory against this build each quarter and track hybrid post-quantum coverage of its endpoints. First check: whether the Lambda's own calls to S3 and KMS negotiate hybrid `X25519MLKEM768`. Those AWS endpoints support it, but the Python runtime's TLS library decides what is offered.
 
 ## How this connects to my other projects
 
